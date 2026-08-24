@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>Seu resultado | InovaLab</title>
+  <meta name="description" content="Acesse seu resultado de exame InovaLab de forma segura.">
+
+  <link rel="icon" type="image/png" href="../logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center px-5">
+
+  <div class="w-full max-w-[420px] text-center">
+    <img src="../logo.png" alt="InovaLab" class="h-12 w-auto mx-auto mb-8">
+
+    <!-- Estado: carregando -->
+    <div id="estado-carregando" class="bg-white border border-slate-200 rounded-2xl p-10">
+      <div class="w-10 h-10 border-4 border-inova-200 border-t-inova-600 rounded-full animate-spin mx-auto mb-5" aria-hidden="true"></div>
+      <p class="text-[15px] text-slate-500 font-medium">Verificando seu link...</p>
+    </div>
+
+    <!-- Estado: sucesso -->
+    <div id="estado-sucesso" class="hidden bg-white border border-slate-200 rounded-2xl p-8">
+      <div class="w-14 h-14 rounded-2xl bg-inova-100 text-inova-800 flex items-center justify-center mx-auto mb-5">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <h1 class="text-[19px] font-extrabold text-slate-900 mb-2">Seu resultado está pronto</h1>
+      <p class="text-[14px] text-slate-500 mb-6">O arquivo abre em uma nova aba. Por segurança, este link de visualização expira em poucos minutos — se fechar, basta voltar nesta página.</p>
+      <a id="link-pdf" href="#" target="_blank" rel="noopener"
+        class="block w-full py-3.5 rounded-xl text-white font-extrabold text-[15px] bg-inova-600 hover:bg-inova-800 transition-colors">
+        Abrir resultado em PDF
+      </a>
+    </div>
+
+    <!-- Estado: erro (link inválido, expirado ou revogado) -->
+    <div id="estado-erro" class="hidden bg-white border border-slate-200 rounded-2xl p-8">
+      <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-5">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+        </svg>
+      </div>
+      <h1 class="text-[19px] font-extrabold text-slate-900 mb-2">Não foi possível abrir</h1>
+      <p id="mensagem-erro" class="text-[14px] text-slate-500 mb-6">Este link não é válido.</p>
+      <a href="../resultados/"
+        class="block w-full py-3.5 rounded-xl text-white font-extrabold text-[15px] bg-inova-600 hover:bg-inova-800 transition-colors">
+        Solicitar novo link
+      </a>
+    </div>
+
+    <p class="text-[12px] text-slate-400 mt-6">
+      Dúvidas? Fale com a InovaLab pelo WhatsApp <a href="https://wa.me/5573999191982" class="underline font-bold text-slate-500">(73) 99919-1982</a>.
+    </p>
+  </div>
+
+  <script>
+    // TODO: trocar pela URL real do projeto Supabase se for diferente
+    const SUPABASE_FUNCTIONS_URL = "https://ajyiskchmliaaiyvuecd.supabase.co/functions/v1";
+
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("token");
+
+    const elCarregando = document.getElementById("estado-carregando");
+    const elSucesso = document.getElementById("estado-sucesso");
+    const elErro = document.getElementById("estado-erro");
+    const elMensagemErro = document.getElementById("mensagem-erro");
+    const elLinkPdf = document.getElementById("link-pdf");
+
+    function mostrarErro(mensagem) {
+      elCarregando.classList.add("hidden");
+      elErro.classList.remove("hidden");
+      elMensagemErro.textContent = mensagem;
+    }
+
+    async function carregarResultado() {
+      if (!token) {
+        mostrarErro("Link incompleto — faltou o código de acesso.");
+        return;
+      }
+
+      try {
+        const resposta = await fetch(`${SUPABASE_FUNCTIONS_URL}/acessar-resultado?token=${encodeURIComponent(token)}`);
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+          mostrarErro(dados.error || "Este link não é válido.");
+          return;
+        }
+
+        elCarregando.classList.add("hidden");
+        elSucesso.classList.remove("hidden");
+        elLinkPdf.href = dados.url;
+
+        // Abre automaticamente numa nova aba pra poupar um clique —
+        // o botão continua visível caso o navegador bloqueie o popup.
+        window.open(dados.url, "_blank", "noopener");
+      } catch (err) {
+        mostrarErro("Não foi possível conectar. Verifique sua internet e tente novamente.");
+      }
+    }
+
+    carregarResultado();
+  </script>
+</body>
+</html>
