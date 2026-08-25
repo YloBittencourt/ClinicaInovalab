@@ -40,6 +40,16 @@ export default function Layout({ children }) {
         <nav className="max-w-[1100px] mx-auto px-5 md:px-8 pb-3 flex gap-2">
           <NavLink to="/" end className={linkClass}>Pedidos pendentes</NavLink>
           <NavLink to="/novo-resultado" className={linkClass}>Novo resultado</NavLink>
+          <NavLink
+            to="/excluir-paciente"
+            className={({ isActive }) =>
+              `px-4 py-2.5 rounded-xl text-[14px] font-bold transition-colors ${
+                isActive ? 'bg-rose-600 text-white' : 'text-rose-500 hover:bg-rose-50'
+              }`
+            }
+          >
+            Excluir paciente (LGPD)
+          </NavLink>
         </nav>
       </header>
       <main className="max-w-[1100px] mx-auto px-5 md:px-8 py-8">
