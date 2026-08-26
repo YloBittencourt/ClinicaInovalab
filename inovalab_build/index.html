@@ -128,26 +128,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </button>
     </div>
   </nav>
-
-  <!-- Mobile Menu -->
-  <div class="hidden fixed inset-0 bg-inova-900 z-[999] flex-col items-center pt-28 pb-10 gap-8 overflow-y-auto" id="mobileMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu Mobile">
-    <button type="button" class="absolute top-5 right-5 w-12 h-12 flex items-center justify-center text-white text-4xl focus:outline-none focus:ring-2 focus:ring-white rounded-md" id="closeMenuBtn" aria-label="Fechar menu">&times;</button>
-    
-    <!-- BOTÃO RESULTADOS MOBILE CORRIGIDO -->
-    <a href="resultados/index.html" class="font-extrabold text-[20px] text-inova-900 bg-inova-100 px-8 py-3 rounded-full flex items-center gap-2 mb-2" onclick="window.dataLayer.push({'event': 'click_resultados_mobile'});">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"></path></svg>
-      Acessar Resultados
-    </a>
-    
-    <a href="#servicos" class="font-extrabold text-[28px] text-white hover:text-inova-100">Serviços</a>
-    <a href="#unidade" class="font-extrabold text-[28px] text-white hover:text-inova-100">Unidade Física</a>
-    <a href="#preparo" class="font-extrabold text-[28px] text-white hover:text-inova-100">Preparo de Exames</a>
-    <a href="#instagram" class="font-extrabold text-[28px] text-inova-500 hover:text-inova-100">Nosso Instagram</a>
-    <a href="#faq" class="font-extrabold text-[28px] text-white hover:text-inova-100">Dúvidas</a>
-    
-    <a href="https://wa.me/5573999191982?text=Ol%C3%A1!%20Acessei%20pelo%20celular%20e%20gostaria%20de%20agendar%20um%20exame." target="_blank" rel="noopener" class="font-extrabold text-[22px] text-inova-900 bg-white px-8 py-4 rounded-full mt-4 hover:scale-105 transition-transform" onclick="window.dataLayer.push({'event': 'click_agendar_mobile'});">Agendar via WhatsApp</a>
-  </div>
 </header>
+
+<!--
+  Mobile Menu — fica FORA do <header> de propósito. O header usa
+  backdrop-blur-md, e em navegadores modernos backdrop-filter cria um
+  novo contexto de posicionamento para filhos "fixed" — isso fazia o
+  inset-0 deste menu se referir ao tamanho do header (~70px) em vez
+  da tela inteira, quebrando o layout no mobile.
+-->
+<div class="hidden fixed inset-0 bg-inova-900 z-[999] flex-col items-center pt-28 pb-10 gap-8 overflow-y-auto" id="mobileMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu Mobile">
+  <button type="button" class="absolute top-5 right-5 w-12 h-12 flex items-center justify-center text-white text-4xl focus:outline-none focus:ring-2 focus:ring-white rounded-md" id="closeMenuBtn" aria-label="Fechar menu">&times;</button>
+
+  <!-- BOTÃO RESULTADOS MOBILE CORRIGIDO -->
+  <a href="resultados/index.html" class="font-extrabold text-[20px] text-inova-900 bg-inova-100 px-8 py-3 rounded-full flex items-center gap-2 mb-2" onclick="window.dataLayer.push({'event': 'click_resultados_mobile'});">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"></path></svg>
+    Acessar Resultados
+  </a>
+
+  <a href="#servicos" class="font-extrabold text-[28px] text-white hover:text-inova-100">Serviços</a>
+  <a href="#unidade" class="font-extrabold text-[28px] text-white hover:text-inova-100">Unidade Física</a>
+  <a href="#preparo" class="font-extrabold text-[28px] text-white hover:text-inova-100">Preparo de Exames</a>
+  <a href="#instagram" class="font-extrabold text-[28px] text-inova-500 hover:text-inova-100">Nosso Instagram</a>
+  <a href="#faq" class="font-extrabold text-[28px] text-white hover:text-inova-100">Dúvidas</a>
+
+  <a href="https://wa.me/5573999191982?text=Ol%C3%A1!%20Acessei%20pelo%20celular%20e%20gostaria%20de%20agendar%20um%20exame." target="_blank" rel="noopener" class="font-extrabold text-[22px] text-inova-900 bg-white px-8 py-4 rounded-full mt-4 hover:scale-105 transition-transform" onclick="window.dataLayer.push({'event': 'click_agendar_mobile'});">Agendar via WhatsApp</a>
+</div>
 
 <!-- ================= HERO ================= -->
 <section class="pt-[140px] md:pt-[180px] pb-12 md:pb-16 overflow-hidden bg-slate-50 relative" id="top">
