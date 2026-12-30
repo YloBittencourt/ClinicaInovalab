@@ -740,11 +740,19 @@
       </div>
     </div>
 
-    <div class="pt-7 flex flex-col sm:flex-row justify-between items-center gap-4 text-[13px] text-inova-100/65">
-      <span>&copy; 2026 InovaLab Análises Clínicas. Todos os direitos reservados.</span>
-      <button type="button" data-open-privacidade class="underline hover:text-white transition-colors">
-        Política de Privacidade (LGPD)
-      </button>
+    <div class="pt-7 md:pr-20 2xl:pr-0 flex flex-col sm:flex-row justify-between items-center gap-4 text-[13px] text-inova-100/65">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+        <span>&copy; 2026 InovaLab Análises Clínicas. Todos os direitos reservados.</span>
+        <span class="hidden sm:inline text-white/25" aria-hidden="true">&middot;</span>
+        <button type="button" data-open-privacidade class="underline hover:text-white transition-colors">
+          Política de Privacidade (LGPD)
+        </button>
+      </div>
+      <span class="inline-flex items-center gap-1.5 text-inova-100/70">
+        <svg class="w-4 h-4 text-inova-300 flex-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18M5 17V7a2 2 0 012-2h10a2 2 0 012 2v10"/></svg>
+        Produzido por
+        <a href="https://ylobittencourt.vercel.app" target="_blank" rel="noopener noreferrer" class="font-bold text-white hover:text-inova-200 transition-colors">Ylo Bittencourt</a>
+      </span>
     </div>
   </div>
 </footer>
